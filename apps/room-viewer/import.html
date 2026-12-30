@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Import scans · 3D Model Anything</title>
+  <link rel="stylesheet" href="/src/imports/import.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="brand">⌂ 3D Model Anything</a>
+    <span class="divider"></span><strong>Imported house</strong>
+    <output id="status" role="status" aria-live="polite">Opening local workspace…</output>
+    <button id="toggle-panel" aria-expanded="false" aria-controls="controls">Controls</button>
+  </header>
+  <aside id="controls">
+    <section>
+      <h2>1 · Add scans</h2>
+      <label class="drop" id="drop-zone" for="file-input">
+        <strong>Drop or select files</strong>
+        <small>GLB · OBJ + MTL/textures · PLY · SPZ</small>
+      </label>
+      <input type="file" id="file-input" multiple accept=".glb,.obj,.mtl,.ply,.spz,.png,.jpg,.jpeg,.webp,.bmp,.tga" hidden>
+      <label>Room name (optional)<input id="room-name" placeholder="e.g. Living room"></label>
+      <p class="hint">Import room by room. Add geometry and splat versions as separate layers. Files stay in your browser.</p>
+      <ul id="scans" aria-label="Imported scans"></ul>
+    </section>
+    <section id="placement" hidden>
+      <h2>2 · Align selected scan</h2>
+      <label>Room name<input id="edit-room"></label>
+      <div class="fields">
+        <label>X · east (m)<input type="number" step=".1" data-placement="x"></label>
+        <label>Z · south (m)<input type="number" step=".1" data-placement="z"></label>
+        <label>Y · height (m)<input type="number" step=".1" data-placement="y"></label>
+        <label>Rotation (°)<input type="number" step="5" data-placement="yaw"></label>
+        <label>Pitch (°)<input type="number" step="5" data-placement="pitch"></label>
+        <label>Roll (°)<input type="number" step="5" data-placement="roll"></label>
+        <label>Scale<input type="number" min=".001" max="1000" step=".01" data-placement="scale"></label>
+      </div>
+      <div class="row"><button id="ground">Ground to zero</button><button id="fit-selected">Fit selected</button></div>
+      <div class="row"><button id="place-on-plan">Place on plan</button><button id="walk-selected">Walk here</button></div>
+      <div class="row"><button id="match-room">Copy room alignment</button><button id="reset-placement">Reset</button></div>
+      <button id="remove" class="danger">Remove selected scan</button>
+      <p class="hint">Align by eye in Top view against the calibrated floor plan. Copy alignment only for files exported in the same coordinate system.</p>
+    </section>
+    <section>
+      <h2>3 · Floor plan reference</h2>
+      <label class="drop small" for="plan-input"><strong>Choose floor plan image</strong><small>PNG, JPG, WebP</small></label>
+      <input id="plan-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <div id="plan-controls" hidden>
+        <span id="plan-name" class="hint"></span>
+        <label>Full image width (m)<input id="plan-width" type="number" min=".01" max="10000" step=".1"></label>
+        <label>Known distance (m)<input id="known-distance" type="number" min=".01" max="10000" step=".1" placeholder="e.g. 4.2"></label>
+        <button id="calibrate">Calibrate from two points</button>
+        <label class="check"><input type="checkbox" id="show-plan" checked> Show floor plan</label>
+        <button id="remove-plan" class="danger">Remove floor plan</button>
+      </div>
+      <p class="hint">Use a plan image, then click both ends of a known dimension to establish scale. PDF? Export the relevant page as an image first.</p>
+    </section>
+    <section>
+      <h2>Local workspace</h2>
+      <p class="hint">Saved scans and placements reload in this browser. Keep the original exports separately: browser storage is not a backup.</p>
+      <button id="export-layout">Download alignment JSON</button>
+      <label class="drop small" for="alignment-input">Restore matching alignments</label>
+      <input id="alignment-input" type="file" accept=".json,application/json" hidden>
+    </section>
+  </aside>
+  <main id="viewport">
+    <canvas id="scene" tabindex="0" aria-label="Imported 3D walkthrough"></canvas>
+    <div class="toolbar">
+      <button data-mode="orbit" aria-pressed="true">Orbit</button>
+      <button data-mode="top" aria-pressed="false">Top</button>
+      <button data-mode="walk" aria-pressed="false">Walk</button>
+      <button id="fit">Fit all</button>
+      <select id="visibility" aria-label="Scan representation"><option value="all">All layers</option><option value="geometry">Geometry</option><option value="splat">Photorealistic</option></select>
+    </div>
+    <div id="empty"><strong>Bring your house into 3D</strong><p>Import a Scaniverse or other scanner export, then align it to the floor plan. No upload required.</p></div>
+    <div id="walk-controls" hidden>
+      <button data-move="forward" aria-label="Walk forward">↑</button>
+      <div><button data-move="left" aria-label="Walk left">←</button><button data-move="back" aria-label="Walk backward">↓</button><button data-move="right" aria-label="Walk right">→</button></div>
+      <div><button data-move="up" aria-label="Move up">E ↑</button><button data-move="down" aria-label="Move down">Q ↓</button></div>
+      <small>Drag to look · WASD/arrows · Q/E change height</small>
+    </div>
+    <p id="viewport-note" class="viewport-note">Drag to orbit · Scroll to zoom · Choose Top to align</p>
+  </main>
+  <script type="module" src="/src/imports/main.ts"></script>
+</body>
+</html>

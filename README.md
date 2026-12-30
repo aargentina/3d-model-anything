@@ -28,6 +28,22 @@ npm run preview
 
 The demo includes the reconstructed office and selected textures. Original scans and photo collections are not distributed; Scan and Overlay are disabled for this example. Those modes remain available for your own rooms with reference assets.
 
+## Import scans from other apps
+
+Open **Import external scans** in the viewer sidebar (or visit `/import.html`). You can use a conventional phone camera and a third-party scanning app such as Scaniverse Classic instead of building the iOS capture app. No LiDAR sensor is required for importing.
+
+- Import a textured **GLB**, an **OBJ** together with its MTL and referenced texture files, a standard mesh or point-cloud **PLY**, or a Gaussian splat **SPZ/PLY**. The file header determines how a PLY is rendered. SPZ is the preferred compact photorealistic format; GLB is the preferred mesh format.
+- Import additional room scans and use **Top** view to place them together. Each scan has its own room name, translation (X east, Z south, Y height), rotation and uniform scale. Click **Place on plan** to move its center, or **Copy room alignment** only for exports that share a coordinate system.
+- Add a PNG, JPG or WebP floor plan. Set its image width in metres, or enter a known measurement and click the ends of that line in Top view. This establishes a scale reference; registration of scans is manual, not automatic.
+- Switch among **All layers**, **Geometry** and **Photorealistic** to compare the scan representations. In **Walk** mode, drag to look and use WASD/arrows or touch buttons, with Q/E to change height. The imported scan workspace is a free walkthrough, not a physics/collision model.
+- Original files and placements are saved locally in the browser, without uploading scan data. Download the alignment JSON to back up placements (it does not contain the scans), and restore uniquely matching alignments after importing the original files. Export and keep your own scan files elsewhere, especially before clearing browser data or changing the viewer URL/origin.
+
+This is a scan/reference workspace alongside the original editable Three.js reconstruction and `house-capture/5` pipeline. An imported mesh or splat is not automatically converted into individually editable walls and furniture; existing capture bundles continue to use the original workflow. Very large or compressed/unsupported assets can exceed browser memory or require conversion first. The importer limits individual scan files to 512 MB and each import to 1 GB. Use separate rooms for large spaces.
+
+### Test imports
+
+`npm run test:imports` checks the format classifier and validation. For end-to-end verification, install Chromium with `npx playwright install chromium` and run `npm run test:imports:browser`. Its fixtures are synthetic, not private house scans.
+
 ## Capture your own space
 
 See [the iPhone app](apps/house-capture/README.md) for building with Xcode, device requirements, scanning and sharing. Scanning needs a LiDAR-equipped iPhone or iPad. Non-LiDAR devices can import and review scans.

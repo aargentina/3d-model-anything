@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#edf2e9;background:#111513;color-scheme:dark}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template:60px minmax(0,1fr)/300px minmax(0,1fr);overflow:hidden}
+[hidden]{display:none!important}
+header{grid-column:1/-1;display:flex;align-items:center;gap:15px;padding:0 18px;border-bottom:1px solid #ffffff1a;background:#191d1b}
+header strong{font-size:13px;white-space:nowrap}.brand{color:#c2d7a9;text-decoration:none;font-size:14px;font-weight:650;white-space:nowrap}
+.divider{width:1px;background:#ffffff25;height:25px}
+#status{font-size:12px;color:#b7c2ba;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toggle-panel{display:none}
+aside{background:#191d1b;border-right:1px solid #ffffff17;overflow:auto;padding:0 16px 25px}
+section{padding:15px 0;border-bottom:1px solid #ffffff10}
+h2{color:#c2d7a9;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin:0 0 10px}
+button,input,select{font:inherit;color:inherit;font-size:12px;border:1px solid #ffffff25;border-radius:6px;background:#242c26;padding:8px;min-height:34px}
+button{cursor:pointer}button:hover{background:#344139}button:disabled{opacity:.4;cursor:not-allowed}
+button[aria-pressed=true],button.active{background:#3d4c39;color:#e5f3d8;border-color:#92ae7e}
+:focus-visible{outline:2px solid #c2d7a9;outline-offset:2px}
+label{display:block;color:#b7c2ba;font-size:11px;margin:8px 0}label input:not([type=checkbox]){display:block;width:100%;min-width:0;margin-top:4px}
+.drop{border:1px dashed #829779;border-radius:9px;cursor:pointer;padding:13px;text-align:center;background:#c2d7a90a;color:#dce9cf}
+.drop strong,.drop small{display:block}.drop small{margin-top:5px;color:#9aab9b}.drop.drag{background:#c2d7a925;border-color:#c2d7a9}.small{padding:8px}
+.hint{font-size:11px;line-height:1.55;color:#99a99e;margin:8px 0}.check{display:flex;align-items:center;gap:7px}.check input{padding:0;min-height:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 7px}.fields label{margin:3px 0}
+.row{display:flex;gap:6px;margin:6px 0}.row button{flex:1}.danger{color:#efb2a8;background:#3a2725}
+#scans{list-style:none;padding:0;margin:10px 0 0}.scan-row{display:flex;align-items:center;gap:6px;margin:5px 0}.scan-row input{min-height:0}.scan-row button{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scan-row small{font-size:9px;color:#a6b5a8}
+#viewport{position:relative;min-width:0;min-height:0;overflow:hidden;background:#111513}canvas{display:block;width:100%;height:100%;touch-action:none}
+.toolbar{display:flex;gap:5px;flex-wrap:wrap;position:absolute;top:12px;left:12px;right:12px;pointer-events:none}.toolbar>*{pointer-events:auto}
+#empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:360px;width:80%;color:#e5eedf;pointer-events:none}#empty strong{font-size:23px}#empty p{font-size:13px;color:#aab7ae;line-height:1.5}
+.viewport-note{position:absolute;bottom:8px;left:14px;right:14px;font-size:12px;color:#b5c5b9;pointer-events:none;text-shadow:0 1px 4px #000}
+#walk-controls{position:absolute;right:14px;bottom:40px;text-align:center;pointer-events:none}#walk-controls button{width:44px;height:44px;margin:2px;pointer-events:auto;touch-action:none}#walk-controls small{display:block;font-size:10px;text-shadow:0 1px 4px #000}
+@media(max-width:700px){body{grid-template:54px auto minmax(0,1fr)/1fr}header{padding:0 10px;gap:8px}header strong,.divider{display:none}.brand{font-size:12px}#toggle-panel{display:block}aside{display:none;max-height:46dvh;border-bottom:1px solid #fff2}body.panel-open aside{display:block}#viewport{grid-row:3}.toolbar{top:8px;left:7px;right:7px}.toolbar button,.toolbar select{font-size:11px;padding:6px}#status{font-size:10px}}
+
+header,aside,#controls,main{min-width:0;max-width:100%}aside{overflow-x:hidden}.scan-row button{flex:1 1 0}.scan-row small{flex-shrink:0}.scan-row input{flex-shrink:0}
+@media(max-width:700px){body{grid-template-columns:minmax(0,1fr);width:100%;max-width:100vw}header{width:100%;overflow:hidden}.brand{flex-shrink:0;max-width:56%;overflow:hidden;text-overflow:ellipsis}#status{min-width:0}#toggle-panel{flex-shrink:0}aside{width:100%}.toolbar{max-width:calc(100% - 14px)}}
