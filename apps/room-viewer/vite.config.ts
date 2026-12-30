@@ -20,6 +20,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         main: resolve(app, 'index.html'),
+        imports: resolve(app, 'import.html'),
         play: resolve(app, 'play.html'),
         capture: resolve(app, 'tools/capture.html'),
       },

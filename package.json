@@ -7,16 +7,20 @@
     "dev": "vite --config apps/room-viewer/vite.config.ts",
     "build": "tsc && vite build --config apps/room-viewer/vite.config.ts",
     "preview": "vite preview --config apps/room-viewer/vite.config.ts",
-    "textures": "python3 .agents/skills/scan-to-threejs/scripts/fetch_textures.py"
+    "textures": "python3 .agents/skills/scan-to-threejs/scripts/fetch_textures.py",
+    "test:imports": "node --experimental-strip-types --test tools/test-import-formats.mjs",
+    "test:imports:browser": "node tools/test-import-viewer.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.20.0",
+    "@sparkjsdev/spark": "2.5.0",
     "three": "^0.186.0"
   },
   "devDependencies": {
     "@gltf-transform/core": "^4.5.0",
     "@types/three": "^0.186.0",
     "gl-matrix": "^3.4.4",
+    "playwright": "1.62.1",
     "pngjs": "^7.0.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"
